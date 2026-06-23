@@ -5,8 +5,6 @@ namespace Inventory.Domain.Customers
 {
     public class Customer : Entity
     {
-        public Guid Id { get; private set; }
-
         public string FullName { get; private set; }
 
         public Location Location { get; private set; }
@@ -15,7 +13,6 @@ namespace Inventory.Domain.Customers
 
         public Customer(string fullName, Location location)
         {
-            Id = Guid.NewGuid();
             FullName = fullName;
             Location = location;
         }

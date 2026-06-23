@@ -50,7 +50,7 @@ namespace Inventory.API.Controllers
             var command = new CreateProductCommand(request.Name, request.Description, request.Price, request.Stock);
             var product = await _mediator.SendAsync<CreateProductCommand, ProductDto>(command);
 
-            return CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);
+            return CreatedAtAction(nameof(GetProductById), new { id = product.Id }, product);
         }
 
         [HttpPatch("{id}/price")]

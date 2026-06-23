@@ -33,7 +33,7 @@ namespace Inventory.API.Controllers
             var command = new CreateOrderCommand(request.CustomerId, request.Products);
             var order = await _mediator.SendAsync<CreateOrderCommand, OrderDto>(command);
 
-            return CreatedAtAction(nameof(CreateOrder), new { id = order.Id }, order);
+            return CreatedAtAction(nameof(GetOrderById), new { id = order.Id }, order);
         }
     }
 }

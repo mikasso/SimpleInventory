@@ -5,7 +5,6 @@ namespace Inventory.Domain.Customers.Orders
 {
     public class Order : Entity
     {
-        public Guid Id { get; private set; }
         public ICollection<OrderPosition> Positions { get; private set; }
         public decimal BaseValue { get; private set; }
         public decimal ExtraCosts { get; private set; }
