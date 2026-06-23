@@ -5,7 +5,6 @@ namespace Inventory.API.Application.Orders
 {
     internal static class OrderDtoMapper
     {
-
         public static OrderDto MapToOrderDto(Order order)
         {
             return new OrderDto
@@ -19,7 +18,6 @@ namespace Inventory.API.Application.Orders
                 {
                     Product = ProductDtoMapper.Map(p.Product),
                     Quantity = p.Quantity,
-                    Price = p.Product.Price
                 }).ToList()
             };
         }

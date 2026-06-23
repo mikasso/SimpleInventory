@@ -12,7 +12,7 @@ namespace Inventory.API.Application.Products
                 Id = product.Id,
                 Description = product.Description,
                 Name = product.Name,
-                Price = product.Price,
+                UnitPrice = product.Price,
                 Stock = product.Stock,
             };
         }
@@ -24,7 +24,7 @@ namespace Inventory.API.Application.Products
                 Id = product.Id,
                 Description = product.Description,
                 Name = product.Name,
-                Price = product.Price,
+                UnitPrice = product.Price,
                 Stock = product.Stock,
             };
         }
