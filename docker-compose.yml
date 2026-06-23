@@ -27,7 +27,8 @@ services:
     container_name: inventory-api
     environment:
       ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=inventory_db;Username=inventory_user;Password=inventory_password;"
+      ConnectionStrings__WriteDb: "Host=postgres;Port=5432;Database=inventory_db;Username=postgres;Password=postgres;"
+      ConnectionStrings__ReadDb: "Host=postgres;Port=5432;Database=inventory_db;Username=postgres;Password=postgres;"
     ports:
       - "8080:8080"
       - "8443:8443"
