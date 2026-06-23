@@ -1,21 +1,83 @@
 @Inventory.API_HostAddress = http://localhost:5103
 
+################
+### PRODUCTS ###
+################
+
+### Get all products
 GET {{Inventory.API_HostAddress}}/api/products
 Accept: application/json
 
 ###
 
+### Get product by ID
+GET {{Inventory.API_HostAddress}}/api/products/019ef557-8df9-79ab-992b-4ef9e1175142
+Accept: application/json
+
+###
+
+### Create product
 POST {{Inventory.API_HostAddress}}/api/products
 Content-Type: application/json
 
 {
-  "name": "Sample Product",
+  "name": "TEST",
   "description": "This is a sample product description",
   "price": 29.99,
   "stock": 100
 }
 
 ###
+
+### Change product price
+PATCH {{Inventory.API_HostAddress}}/api/products/019ef557-8df9-79ab-992b-4ef9e1175142/price
+Content-Type: application/json
+
+{
+  "newPrice": 2.99
+}
+
+###
+
+### Update product details
+PATCH {{Inventory.API_HostAddress}}/api/products/019ef557-8df9-79ab-992b-4ef9e1175142
+Content-Type: application/json
+
+{
+  "name": "TEST Updated Product Name",
+  "description": "TEST Updated product description"
+}
+
+###
+
+### Increase stock
+POST {{Inventory.API_HostAddress}}/api/products/019ef557-8df9-79ab-992b-4ef9e1175142/stock-increments
+Content-Type: application/json
+
+{
+  "quantity": 10
+}
+
+###
+
+### Decrease stock
+POST {{Inventory.API_HostAddress}}/api/products/019ef557-8df9-79ab-992b-4ef9e1175142/stock-decrements
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+
+### Delete product
+DELETE {{Inventory.API_HostAddress}}/api/products/019ef557-8df9-79ab-992b-4ef9e1175142
+Accept: application/json
+
+##############
+### ORDERS ###
+##############
+
+### Create order
 
 POST {{Inventory.API_HostAddress}}/api/orders
 Content-Type: application/json
@@ -24,19 +86,14 @@ Content-Type: application/json
   "customerId": "650e8400-e29b-41d4-a716-446655440002",
   "products": [
   {
-      "productId": "019ef4e8-5fe3-7b62-9c15-126e93cbabe6",
+      "productId": "019ef557-8df9-79ab-992b-4ef9e1175142",
       "quantity": 10
   }]
 }
 
-###
+### Get order by id
 
-GET {{Inventory.API_HostAddress}}/api/orders/019ef4fc-78c2-77fa-b184-cd36b7bbb92a
-Accept: application/json
-
-###
-
-DELETE {{Inventory.API_HostAddress}}/api/products/019ef3fc-92e8-77dc-8249-b85fa1b7547f
+GET {{Inventory.API_HostAddress}}/api/orders/019ef558-355f-7764-a37b-5f5ac253fcc1
 Accept: application/json
 
 

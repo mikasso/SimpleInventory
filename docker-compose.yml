@@ -31,7 +31,6 @@ services:
       ConnectionStrings__ReadDb: "Host=postgres;Port=5432;Database=inventory_db;Username=postgres;Password=postgres;"
     ports:
       - "8080:8080"
-      - "8443:8443"
     depends_on:
       postgres:
         condition: service_healthy
