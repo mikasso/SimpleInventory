@@ -78,7 +78,9 @@ namespace Inventory.API.Controllers
             Guid id,
             IncreaseStockRequest request)
         {
-            throw new NotImplementedException();
+            var command = new IncreaseStockCommand(id, request.quantity);
+            await _mediator.SendAsync(command);
+            return NoContent();
         }
 
         [HttpPost("{id}/stock-decrements")]
@@ -86,7 +88,9 @@ namespace Inventory.API.Controllers
             Guid id,
             DecreaseStockRequest request)
         {
-            throw new NotImplementedException();
+            var command = new DecreaseStockCommand(id, request.quantity);
+            await _mediator.SendAsync(command);
+            return NoContent();
         }
 
         [HttpDelete("{id}")]

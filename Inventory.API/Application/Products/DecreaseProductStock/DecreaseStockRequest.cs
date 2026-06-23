@@ -1,4 +1,4 @@
 ﻿namespace Inventory.API.Application.Products.DecreaseProductStock
 {
-    public record DecreaseStockRequest(decimal toSubtract);
+    public record DecreaseStockRequest(int quantity);
 }

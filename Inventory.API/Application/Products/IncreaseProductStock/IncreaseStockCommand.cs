@@ -2,5 +2,5 @@
 
 namespace Inventory.API.Application.Products.IncreaseProductStock
 {
-    public record IncreaseStockCommand(decimal toAdd) : ICommand;
+    public record IncreaseStockCommand(Guid Id, int Quantity) : ICommand;
 }
