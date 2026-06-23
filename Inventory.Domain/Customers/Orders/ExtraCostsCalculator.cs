@@ -2,8 +2,8 @@
 {
     public static class ExtraCostsCalculator
     {
-        public static decimal EuMultiplier = 0.15m;
-        public static decimal AsiaMultiplier = 0.05m;
+        private const decimal EuMultiplier = 0.15m;
+        private const decimal AsiaMultiplier = 0.05m;
 
         public static decimal Calculate(Order order)
         {

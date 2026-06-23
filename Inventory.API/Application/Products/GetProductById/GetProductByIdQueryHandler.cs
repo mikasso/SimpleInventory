@@ -1,22 +1,26 @@
 ﻿using Inventory.API.Application.Common.Exceptions;
-using Inventory.Domain.Products;
+using Inventory.Infrastructure.ReadDatabase;
 using Mediator.Net.Context;
 using Mediator.Net.Contracts;
+using Microsoft.EntityFrameworkCore;
 
 namespace Inventory.API.Application.Products.GetProductById
 {
     public class GetProductByIdQueryHandler : IRequestHandler<GetProductByIdQuery, ProductDto>
     {
-        private readonly IProductRepository _productRepository;
+        private readonly InventoryReadContext _context;
 
-        public GetProductByIdQueryHandler(IProductRepository productRepository)
+        public GetProductByIdQueryHandler(InventoryReadContext context)
         {
-            _productRepository = productRepository;
+            _context = context;
         }
 
         public async Task<ProductDto> Handle(IReceiveContext<GetProductByIdQuery> context, CancellationToken cancellationToken)
         {
-            var product = await _productRepository.GetByIdAsync(context.Message.ProductId);
+            var product = await _context.Products
+                .Where(x => !x.IsDeleted)
+                .FirstOrDefaultAsync(x => x.Id == context.Message.ProductId, cancellationToken);
+
             if (product == null)
             {
                 throw new ProductNotFoundException(context.Message.ProductId);

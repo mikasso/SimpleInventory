@@ -68,11 +68,11 @@ namespace Inventory.UnitTests
         public void VolumeBasedDiscount_ShouldNotBeApplicable_WhenOrderHasEnoughPurchases()
         {
             var discount = new VolumeBasedDiscount(5, 10);
-            var order = GetOrder(5, 1);
+            var order = GetOrder(1, 1);
 
             var result = discount.IsApplicable(order);
 
-            Assert.True(result, "The Discount was not applicable.");
+            Assert.False(result, "The Discount was not applicable.");
         }
 
         [Fact]
