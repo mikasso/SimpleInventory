@@ -1,6 +1,38 @@
 @Inventory.API_HostAddress = http://localhost:5103
 
-GET {{Inventory.API_HostAddress}}/
+GET {{Inventory.API_HostAddress}}/api/products
 Accept: application/json
 
 ###
+
+POST {{Inventory.API_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Sample Product",
+  "description": "This is a sample product description",
+  "price": 29.99,
+  "stock": 100
+}
+
+###
+
+POST {{Inventory.API_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerId": "650e8400-e29b-41d4-a716-446655440002",
+  "products": [
+  {
+      "productId": "550e8400-e29b-41d4-a716-446655440002",
+      "quantity": 5
+  }]
+}
+
+###
+
+GET {{Inventory.API_HostAddress}}/api/orders/019eeef1-0c87-7ef9-892b-d91df4e1db1c
+Accept: application/json
+
+###
+

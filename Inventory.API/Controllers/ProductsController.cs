@@ -1,0 +1,55 @@
+﻿using Inventory.API.Application.Orders;
+using Inventory.API.Application.Products;
+using Inventory.API.Application.Products.CreateProduct;
+using Inventory.API.Application.Products.GetAllProducts;
+using Inventory.API.Application.Products.GetProductById;
+using Inventory.API.DTOs;
+using Inventory.Domain;
+using Inventory.Domain.Products;
+using Mediator.Net;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Inventory.API.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ProductsController : ControllerBase
+    {
+        private readonly IMediator _mediator;
+        public ProductsController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<ProductDto>>> GetProducts()
+        {
+            var result = await _mediator.RequestAsync<GetAllProductsQuery, ProductList>(new GetAllProductsQuery());
+
+            return Ok(result.Products);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<OrderDto>> GetProductById(Guid id)
+        {
+            var product = await _mediator.RequestAsync<GetProductByIdQuery, ProductDto>(new GetProductByIdQuery(id));
+
+            return Ok(product);
+        }
+
+
+        [HttpPost]
+        public async Task<ActionResult<ProductDto>> CreateProduct([FromBody] CreateProductRequest request)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+            var command = new CreateProductCommand(request.Name, request.Description, request.Price, request.Stock);
+            var product = await _mediator.SendAsync<CreateProductCommand, ProductDto>(command);
+  
+            return CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);
+        }
+    }
+}
