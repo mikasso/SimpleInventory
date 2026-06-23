@@ -1,11 +1,13 @@
 ﻿using Inventory.API.Application.Orders;
 using Inventory.API.Application.Products;
+using Inventory.API.Application.Products.ChangeProductPrice;
 using Inventory.API.Application.Products.CreateProduct;
+using Inventory.API.Application.Products.DecreaseProductStock;
 using Inventory.API.Application.Products.GetAllProducts;
 using Inventory.API.Application.Products.GetProductById;
+using Inventory.API.Application.Products.IncreaseProductStock;
+using Inventory.API.Application.Products.UpdateProductDetails;
 using Inventory.API.DTOs;
-using Inventory.Domain;
-using Inventory.Domain.Products;
 using Mediator.Net;
 using Microsoft.AspNetCore.Mvc;
 
@@ -36,8 +38,6 @@ namespace Inventory.API.Controllers
 
             return Ok(product);
         }
-
-
         [HttpPost]
         public async Task<ActionResult<ProductDto>> CreateProduct([FromBody] CreateProductRequest request)
         {
@@ -48,8 +48,47 @@ namespace Inventory.API.Controllers
 
             var command = new CreateProductCommand(request.Name, request.Description, request.Price, request.Stock);
             var product = await _mediator.SendAsync<CreateProductCommand, ProductDto>(command);
-  
+
             return CreatedAtAction(nameof(GetProducts), new { id = product.Id }, product);
+        }
+
+        [HttpPatch("{id}/price")]
+        public async Task<ActionResult> ChangePrice(
+            Guid id,
+            ChangeProductPriceRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpPatch("{id}")]
+        public async Task<ActionResult> UpdateDetails(
+            Guid id,
+            UpdateProductDetailsRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+
+        [HttpPost("{id}/stock-increments")]
+        public async Task<ActionResult> IncreaseStock(
+            Guid id,
+            IncreaseStockRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpPost("{id}/stock-decrements")]
+        public async Task<ActionResult> DecreaseStock(
+            Guid id,
+            DecreaseStockRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<ActionResult> Delete(Guid id)
+        {
+            throw new NotImplementedException();
         }
     }
 }

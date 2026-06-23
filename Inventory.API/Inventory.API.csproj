@@ -16,4 +16,8 @@
 		<ProjectReference Include="..\Inventory.Infrastructure\Inventory.Infrastructure.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Application\Products\DeleteProduct\" />
+	</ItemGroup>
+
 </Project>

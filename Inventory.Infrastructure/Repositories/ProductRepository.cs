@@ -23,12 +23,12 @@ namespace Inventory.Infrastructure.Repositories
 
         public Task<List<Product>> GetAllAsync()
         {
-            return _context.Products.ToListAsync();
+            return _context.Products.Where(x => !x.IsDeleted).ToListAsync();
         }
 
         public Task<Product?> GetByIdAsync(Guid id)
         {
-            return _context.Products.SingleOrDefaultAsync(x => x.Id == id);
+            return _context.Products.SingleOrDefaultAsync(x => x.Id == id && !x.IsDeleted);
         }
     }
 }
