@@ -1,5 +1,7 @@
+using FluentValidation;
 using Inventory.API.Application.Orders;
 using Inventory.API.Configs;
+using Inventory.API.Mediator;
 using Inventory.API.Middleware;
 using Inventory.Domain;
 using Inventory.Domain.Customers;
@@ -16,7 +18,7 @@ using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+builder.Services.AddLogging();
 
 // Add DbContext
 builder.Services.AddDbContext<InventoryContext>(options =>
@@ -37,10 +39,16 @@ builder.Services.AddSingleton<Discount>((_) => new VolumeBasedDiscount(50, 30));
 builder.Services.AddSingleton<Discount>((ctx) => new HolidaysDiscount(ctx.GetRequiredService<IOptions<DatesDiscountConfig>>().Value.HolidaysDates, 15));
 builder.Services.AddSingleton<Discount>((ctx) => new BlackFridayDiscount(ctx.GetRequiredService<IOptions<DatesDiscountConfig>>().Value.BlackFridayDate, 25));
 
-//Mediator
+// Mediator
 var mediatorBuilder = new MediatorBuilder()
-    .RegisterHandlers(typeof(Program).Assembly);
+    .RegisterHandlers(typeof(Program).Assembly)
+    .ConfigureGlobalReceivePipe(x => x.UseLogging())
+    .ConfigureCommandReceivePipe(x => x.UseValidation())
+    .ConfigureRequestPipe(x => x.UseValidation());
 builder.Services.RegisterMediator(mediatorBuilder);
+
+// FluentValidation
+builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);
 
 
 builder.Services

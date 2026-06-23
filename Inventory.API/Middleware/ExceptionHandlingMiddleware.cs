@@ -1,3 +1,4 @@
+using FluentValidation;
 using Inventory.API.Application.Common.Exceptions;
 using System.Text.Json;
 using ApplicationException = Inventory.API.Application.Common.Exceptions.ApplicationException;
@@ -42,6 +43,7 @@ public class ExceptionHandlingMiddleware
         {
             CustomerNotFoundException => StatusCodes.Status404NotFound,
             ProductNotFoundException => StatusCodes.Status404NotFound,
+            ValidationException => StatusCodes.Status400BadRequest,
             ApplicationException => StatusCodes.Status400BadRequest,
             _ => StatusCodes.Status500InternalServerError
         };
