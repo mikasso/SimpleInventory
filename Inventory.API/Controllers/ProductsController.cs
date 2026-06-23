@@ -65,7 +65,9 @@ namespace Inventory.API.Controllers
             Guid id,
             UpdateProductDetailsRequest request)
         {
-            throw new NotImplementedException();
+            var command = new UpdateProductDetailsCommand(id, request.name, request.description);
+            await _mediator.SendAsync(command);
+            return NoContent();
         }
 
 

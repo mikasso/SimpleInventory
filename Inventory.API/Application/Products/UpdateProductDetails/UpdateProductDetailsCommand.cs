@@ -2,5 +2,5 @@
 
 namespace Inventory.API.Application.Products.UpdateProductDetails
 {
-    public record UpdateProductDetailsCommand(string name, string description) : ICommand;
+    public record UpdateProductDetailsCommand(Guid Id, string Name, string Description) : ICommand;
 }
