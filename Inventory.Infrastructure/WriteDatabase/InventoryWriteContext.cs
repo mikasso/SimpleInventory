@@ -29,9 +29,9 @@ namespace Inventory.Infrastructure.Database
                 .SelectMany(x => x.Entity.DomainEvents)
                 .ToList();
 
-            await _publisher.DispatchAsync(domainEvents);
-
             var result = await base.SaveChangesAsync(cancellationToken);
+
+            await _publisher.DispatchAsync(domainEvents);
 
             ClearDomainEvents();
 

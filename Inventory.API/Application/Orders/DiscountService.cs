@@ -25,7 +25,7 @@ namespace Inventory.API.Application.Orders
                 return new NoneDiscount();
             }
 
-            var result = applicableDiscounts.MinBy(x => x.Calculate(order));
+            var result = applicableDiscounts.MaxBy(x => x.Calculate(order));
 
             return result;
         }
