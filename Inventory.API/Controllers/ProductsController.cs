@@ -6,6 +6,7 @@ using Inventory.API.Application.Products.DecreaseProductStock;
 using Inventory.API.Application.Products.GetAllProducts;
 using Inventory.API.Application.Products.GetProductById;
 using Inventory.API.Application.Products.IncreaseProductStock;
+using Inventory.API.Application.Products.DeleteProduct;
 using Inventory.API.Application.Products.UpdateProductDetails;
 using Inventory.API.DTOs;
 using Mediator.Net;
@@ -96,7 +97,9 @@ namespace Inventory.API.Controllers
         [HttpDelete("{id}")]
         public async Task<ActionResult> Delete(Guid id)
         {
-            throw new NotImplementedException();
+            var command = new DeleteProductCommand(id);
+            await _mediator.SendAsync(command);
+            return NoContent();
         }
     }
 }
