@@ -43,10 +43,8 @@ namespace Inventory.API.Mediator
 
         public Task AfterExecute(TContext context, CancellationToken cancellationToken) => Task.CompletedTask;
 
-        public void OnException(Exception ex, TContext context)
-        {
-        }
+        public void OnException(Exception ex, TContext context) => throw ex;
 
-        Task IPipeSpecification<TContext>.OnException(Exception ex, TContext context) => Task.CompletedTask;
+        Task IPipeSpecification<TContext>.OnException(Exception ex, TContext context) => throw ex;
     }
 }

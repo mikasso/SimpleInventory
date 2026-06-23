@@ -1,0 +1,72 @@
+@Inventory.API_HostAddress = http://localhost:5103
+
+### Get all products
+GET {{Inventory.API_HostAddress}}/api/products
+Accept: application/json
+
+###
+
+### Get product by ID
+GET {{Inventory.API_HostAddress}}/api/products/550e8400-e29b-41d4-a716-446655440002
+Accept: application/json
+
+###
+
+### Create product
+POST {{Inventory.API_HostAddress}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Sample Product",
+  "description": "This is a sample product description",
+  "price": 29.99,
+  "stock": -100
+}
+
+###
+
+### Change product price
+PATCH {{Inventory.API_HostAddress}}/api/products/550e8400-e29b-41d4-a716-446655440002/price
+Content-Type: application/json
+
+{
+  "newPrice": 24.99
+}
+
+###
+
+### Update product details
+PATCH {{Inventory.API_HostAddress}}/api/products/550e8400-e29b-41d4-a716-446655440002
+Content-Type: application/json
+
+{
+  "name": "Updated Product Name",
+  "description": "Updated product description"
+}
+
+###
+
+### Increase stock
+POST {{Inventory.API_HostAddress}}/api/products/550e8400-e29b-41d4-a716-446655440002/stock-increments
+Content-Type: application/json
+
+{
+  "quantity": 10
+}
+
+###
+
+### Decrease stock
+POST {{Inventory.API_HostAddress}}/api/products/550e8400-e29b-41d4-a716-446655440002/stock-decrements
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+###
+
+### Delete product
+DELETE {{Inventory.API_HostAddress}}/api/products/550e8400-e29b-41d4-a716-446655440002
+Accept: application/json
+

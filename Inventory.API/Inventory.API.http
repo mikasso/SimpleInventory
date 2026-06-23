@@ -36,3 +36,7 @@ Accept: application/json
 
 ###
 
+DELETE {{Inventory.API_HostAddress}}/api/products/019ef3fc-92e8-77dc-8249-b85fa1b7547f
+Accept: application/json
+
+
