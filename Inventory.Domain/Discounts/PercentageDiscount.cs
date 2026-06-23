@@ -1,13 +1,13 @@
-﻿namespace Inventory.Domain.Discounts
-{
-    public abstract class PercentageDiscount(string name, decimal percentage) : Discount(name)
-    {
-        public decimal Percentage { get; } = (percentage > 100 || percentage < 0) ?
-            throw new InventoryDomainException("Percentage Discount cannot be greater than 100 or be negative.") 
-            : percentage;
+﻿using Inventory.Domain.Customers.Orders;
 
-        public override decimal Calculate(decimal value) { 
-            return  value * (1 - Percentage / 100);
+namespace Inventory.Domain.Discounts
+{
+    public abstract class PercentageDiscount(DiscountType discountType, decimal percentage) : Discount(discountType)
+    {
+        private readonly PercentageValue _percentage = (PercentageValue)percentage;
+
+        public override decimal Calculate(Order order) { 
+            return  order.BaseValue * (1 - _percentage / 100);
         }
     }
 }

@@ -5,21 +5,18 @@ namespace Inventory.Domain.Customers.Orders
     public class Order 
     {
         public Guid Id { get; private set; }
-
-        private List<OrderPosition> _positions;
-        public IReadOnlyList<OrderPosition> Positions { get => _positions.AsReadOnly(); }
+        public ICollection<OrderPosition> Positions { get; private set; }
         public decimal BaseValue { get; private set; }
         public Location OrderLocation { get; private set; }
         public decimal Value { get; private set; } 
         public Discount Discount { get; private set; }
-
-        public Order(IEnumerable<OrderPosition> positions, Location orderLocation, Discount? discount = null)
+        public DateTime CreatedAt { get; private set; }
+        public Order(List<OrderPosition> positions, Location orderLocation, DateTime? dateTime = null)
         {
-            Id = Guid.NewGuid();
             OrderLocation = orderLocation;
-            _positions = new List<OrderPosition>();
+            Positions = new List<OrderPosition>();
 
-            if(positions.Count() == 0)
+            if (positions.Count() == 0)
             {
                 throw new InventoryDomainException("Order cannot be created without any ordered products.");
             }
@@ -28,19 +25,27 @@ namespace Inventory.Domain.Customers.Orders
             {
                 AddPosition(position);
             }
-            Discount = discount ?? new NoneDiscount();
+            CreatedAt = dateTime ?? DateTime.UtcNow;
+            Discount = new NoneDiscount();
             CalculateOrderValue();
         }
 
+        private Order() { Positions = new List<OrderPosition>(); }
+        
+        public void ApplyDiscount(Discount discount)
+        {
+            Discount = discount;
+            CalculateOrderValue();
+        }
         private void AddPosition(OrderPosition position)
         {
-            _positions.Add(position);
-            position.Product.DecreaseStock(position.Count);
+            Positions.Add(position);
+            position.Product.DecreaseStock(position.Quantity);
         }
 
         private void CalculateOrderValue()
         {
-            BaseValue = _positions.Sum(x => x.Count * x.Product.Price);
+            BaseValue = Positions.Sum(x => x.Quantity * x.Product.Price);
             Value = OrderValueCalculator.Calculate(this);
         }
     }

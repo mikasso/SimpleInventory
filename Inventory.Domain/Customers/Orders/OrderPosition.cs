@@ -4,14 +4,15 @@ namespace Inventory.Domain.Customers.Orders
 {
     public class OrderPosition
     {
-        public OrderPosition(Product product, int count)
+        public OrderPosition(Product product, int quantity)
         {
             Product = product;
-            Count = count;
+            Quantity = quantity;
         }
 
-        public Product Product { get; set; }
+        private OrderPosition() { }
 
-        public int Count { get; set; }
+        public Product Product { get; private set; }
+        public int Quantity { get; private set; }
     }
 }

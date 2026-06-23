@@ -1,11 +1,16 @@
 ﻿using Inventory.Domain.Customers.Orders;
+using System.Text.Json.Serialization;
 
 namespace Inventory.Domain.Discounts
 {
-    public abstract class Discount(string name) 
+    [JsonDerivedType(typeof(NoneDiscount), typeDiscriminator: "none")]
+    [JsonDerivedType(typeof(BlackFridayDiscount), typeDiscriminator: "blackFriday")]
+    [JsonDerivedType(typeof(HolidaysDiscount), typeDiscriminator: "holidays")]
+    [JsonDerivedType(typeof(VolumeBasedDiscount), typeDiscriminator: "volumeBased")]
+    public abstract class Discount(DiscountType type) 
     {
         public abstract bool IsApplicable(Order order);
-        public abstract decimal Calculate(decimal value);
-        public string Name { get; } = name;
+        public abstract decimal Calculate(Order order);
+        public DiscountType DiscountType { get; } = type;
     }
 }

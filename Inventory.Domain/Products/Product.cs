@@ -13,7 +13,6 @@
 
         public Product(string name, string description, decimal price, int stock)
         {
-            Id = Guid.NewGuid();
             Name = name;
             Description = description;
             Price = price;

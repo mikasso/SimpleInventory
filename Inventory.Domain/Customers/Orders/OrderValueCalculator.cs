@@ -15,8 +15,8 @@
 
         public static decimal Calculate(Order order)
         {
-            var locationValue = CalculateLocationValue(order.BaseValue, order.OrderLocation);
-            var finalValue = order.Discount.Calculate(locationValue);
+            var discountedValue = order.Discount.Calculate(order);
+            var finalValue = CalculateLocationValue(discountedValue, order.OrderLocation);
             return finalValue;
         }
     }
