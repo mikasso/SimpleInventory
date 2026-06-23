@@ -20,5 +20,14 @@ namespace Inventory.Infrastructure.Repositories
                 .ThenInclude(x => x.Product)
                 .FirstOrDefaultAsync(o => o.Id == id);
         }
+
+        public async Task<List<Order>> GetOrdersWithProductAsync(Guid productId)
+        {
+            return await _context.Orders
+                .Include(x => x.Positions)
+                .ThenInclude(x => x.Product)
+                .Where(x => x.Positions.Any(x => x.Product.Id == productId))
+                .ToListAsync();
+        }
     }
 }

@@ -1,11 +1,9 @@
 ﻿using Inventory.Domain.Customers.Orders;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Inventory.Domain.SeedWork;
 
 namespace Inventory.Domain.Customers
 {
-    public class Customer
+    public class Customer : Entity
     {
         public Guid Id { get; private set; }
 

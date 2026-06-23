@@ -1,6 +1,8 @@
-﻿namespace Inventory.Domain.Products
+﻿using Inventory.Domain.SeedWork;
+
+namespace Inventory.Domain.Products
 {
-    public class Product
+    public class Product : Entity
     {
         public Guid Id { get; private set; }
         public string Name { get; private set; }
@@ -77,6 +79,8 @@
                 throw new InventoryDomainException("Price cannot be negative.");
 
             Price = price;
+
+            Raise(new ProductPriceChanged(Id));
         }
 
 

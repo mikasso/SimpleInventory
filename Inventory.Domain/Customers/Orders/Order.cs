@@ -1,8 +1,9 @@
 ﻿using Inventory.Domain.Discounts;
+using Inventory.Domain.SeedWork;
 
 namespace Inventory.Domain.Customers.Orders
 {
-    public class Order 
+    public class Order : Entity
     {
         public Guid Id { get; private set; }
         public ICollection<OrderPosition> Positions { get; private set; }
@@ -43,7 +44,7 @@ namespace Inventory.Domain.Customers.Orders
             position.Product.DecreaseStock(position.Quantity);
         }
 
-        private void CalculateOrderValue()
+        public void CalculateOrderValue()
         {
             BaseValue = Positions.Sum(x => x.Quantity * x.Product.Price);
             Value = OrderValueCalculator.Calculate(this);

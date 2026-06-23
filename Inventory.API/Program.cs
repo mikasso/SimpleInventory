@@ -2,12 +2,14 @@ using FluentValidation;
 using Inventory.API.Application.Orders;
 using Inventory.API.Configs;
 using Inventory.API.Mediator;
+using Inventory.API.Mediator.Events;
 using Inventory.API.Middleware;
 using Inventory.Domain;
 using Inventory.Domain.Customers;
 using Inventory.Domain.Customers.Orders;
 using Inventory.Domain.Discounts;
 using Inventory.Domain.Products;
+using Inventory.Domain.SeedWork;
 using Inventory.Infrastructure.Database;
 using Inventory.Infrastructure.ReadDatabase;
 using Inventory.Infrastructure.Repositories;
@@ -50,6 +52,7 @@ var mediatorBuilder = new MediatorBuilder()
     .ConfigureCommandReceivePipe(x => x.UseValidation())
     .ConfigureRequestPipe(x => x.UseValidation());
 builder.Services.RegisterMediator(mediatorBuilder);
+builder.Services.AddScoped<IDomainEventPublisher, DomainEventPublisher>();
 
 // FluentValidation
 builder.Services.AddValidatorsFromAssembly(typeof(Program).Assembly);

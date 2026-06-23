@@ -26,7 +26,7 @@ Content-Type: application/json
 ###
 
 ### Change product price
-PATCH {{Inventory.API_HostAddress}}/api/products/019ef42f-c62c-7916-943a-96e27e9246d7/price
+PATCH {{Inventory.API_HostAddress}}/api/products/019ef471-6be0-750d-82ab-96b882f0fd17/price
 Content-Type: application/json
 
 {
