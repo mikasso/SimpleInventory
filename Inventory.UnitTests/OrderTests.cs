@@ -85,7 +85,8 @@ namespace Inventory.UnitTests
         {
             var product = new Product("Ball", string.Empty, 10m, 100);
 
-            var order = new Order([new(product, 1)], Location.USA, new PercentageDiscountStub(10));
+            var order = new Order([new(product, 1)], Location.USA);
+            order.ApplyDiscount(new PercentageDiscountStub(10));
 
             Assert.True(order.Value < order.BaseValue, "The Order Value was not less than Base Value after discounting");
         }
@@ -95,7 +96,8 @@ namespace Inventory.UnitTests
         {
             var product = new Product("Ball", string.Empty, 100m, 100);
 
-            var order = new Order([new(product, 1)], Location.EU, new PercentageDiscountStub(10));
+            var order = new Order([new(product, 1)], Location.EU);
+            order.ApplyDiscount(new PercentageDiscountStub(10));
 
             Assert.Equal(103.5m, order.Value);
         }

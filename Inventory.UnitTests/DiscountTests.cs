@@ -8,15 +8,22 @@ namespace Inventory.UnitTests
 {
     public class DiscountTests
     {
+        public Order GetOrder(int quantity1 = 1, int quantity2 = 1, DateTime? createdAt = null)
+        {
+            var pen = new Product("Pen", "Red Pen", 2, 100);
+            var coffeCup = new Product("Coffe Cup", string.Empty, 4, 100);
+            return new Order([new (pen, quantity1), new(coffeCup, quantity2)], Location.USA, createdAt);
+        }
+
 
         [Fact]
         public void PercentageDiscount_ShouldCalculateDiscount()
         {
             var discount = new PercentageDiscountStub(10);
+            var order = GetOrder();
+            var result = discount.Calculate(order);
 
-            var result = discount.Calculate(200);
-
-            Assert.Equal(180, result);
+            Assert.Equal(5.4m, result);
         }
 
         [Fact]
@@ -36,22 +43,21 @@ namespace Inventory.UnitTests
         }
 
         [Fact]
-        public void NoneDiscount_ShouldReturnInputValue()
+        public void NoneDiscount_ShouldReturnBaseValue()
         {
             var discount = new NoneDiscount();
 
-            var result = discount.Calculate(200);
+            var order = GetOrder();
+            var result = discount.Calculate(order);
 
-            Assert.Equal(200, result);
+            Assert.Equal(order.BaseValue, result);
         }
 
         [Fact]
         public void VolumeBasedDiscount_ShouldBeApplicable_WhenOrderHasEnoughPurchases()
         {
-            var discount = new VolumeBasedDiscount("test", 5, 10);
-            var pen = new Product("Pen", "Red Pen", 1.25m, 100);
-            var coffeCup = new Product("Coffe Cup", string.Empty, 3.25m, 1);
-            var order = new Order([new(pen, 4), new(coffeCup, 1)], Location.USA);
+            var discount = new VolumeBasedDiscount(5, 10);
+            var order = GetOrder(5, 5);
 
             var result = discount.IsApplicable(order);
 
@@ -61,21 +67,8 @@ namespace Inventory.UnitTests
         [Fact]
         public void VolumeBasedDiscount_ShouldNotBeApplicable_WhenOrderHasEnoughPurchases()
         {
-            var discount = new VolumeBasedDiscount("test", 5, 10);
-            var coffeCup = new Product("Coffe Cup", string.Empty, 3.25m, 1);
-            var order = new Order([new(coffeCup, 1)], Location.USA);
-
-            var result = discount.IsApplicable(order);
-
-            Assert.False(result, "The Discount was applicable.");
-        }
-
-        [Fact]
-        public void TimeBasedDiscount_ShouldBeApplicable_WhenOrderCreatedWithinRangeTime()
-        {
-            var discount = new TimeBasedDiscount("test", DateTime.Now.AddDays(-0.5), DateTime.Now.AddDays(0.5), 10);
-            var coffeCup = new Product("Coffe Cup", string.Empty, 3.25m, 1);
-            var order = new Order([new(coffeCup, 1)], Location.USA);
+            var discount = new VolumeBasedDiscount(5, 10);
+            var order = GetOrder(5, 1);
 
             var result = discount.IsApplicable(order);
 
@@ -83,27 +76,46 @@ namespace Inventory.UnitTests
         }
 
         [Fact]
-        public void TimeBasedDiscount_ShouldNotBeApplicable_WhenOrderCreatedAfterRangeTime()
+        public void HolidaysDiscount_ShouldBeApplicable_WhenDateIsInHolidays()
         {
-            var discount = new TimeBasedDiscount("test", DateTime.Now.AddDays(-2), DateTime.Now.AddDays(-1), 10);
-            var coffeCup = new Product("Coffe Cup", string.Empty, 3.25m, 1);
-            var order = new Order([new(coffeCup, 1)], Location.USA);
+            var date = DateTime.Parse("01/01/2025 07:22:16");
+            DateOnly[] holidays = [new DateOnly(2025, 1, 1)];
 
-            var result = discount.IsApplicable(order);
+            var holidayDiscount = new HolidaysDiscount(holidays, 10); 
+            var order = GetOrder(1, 1, date);
 
-            Assert.False(result, "The Discount was applicable.");
+            var result = holidayDiscount.IsApplicable(order);
+
+            Assert.True(result);
         }
 
         [Fact]
-        public void TimeBasedDiscount_ShouldNotBeApplicable_WhenOrderCreatedBeforeRangeTime()
+        public void HolidaysDiscount_ShouldDiscountOnlyTheMostExpensiveProduct()
         {
-            var discount = new TimeBasedDiscount("test", DateTime.Now.AddDays(1), DateTime.Now.AddDays(2), 10);
-            var coffeCup = new Product("Coffe Cup", string.Empty, 3.25m, 1);
-            var order = new Order([new(coffeCup, 1)], Location.USA);
+            var date = DateTime.Parse("01/01/2025 07:22:16");
+            DateOnly[] holidays = [new DateOnly(2025, 1, 1)];
 
-            var result = discount.IsApplicable(order);
+            var holidayDiscount = new HolidaysDiscount(holidays, 100);
+            var order = GetOrder();
 
-            Assert.False(result, "The Discount was applicable.");
+            var result = holidayDiscount.Calculate(order);
+
+            Assert.Equal(result, 2);
         }
+
+        [Fact]
+        public void HolidaysDiscount_ShouldBeNotApplicable_WhenDateIsNotInHolidays()
+        {
+            var date = DateTime.Parse("02/01/2025 07:22:16");
+            DateOnly[] holidays = [new DateOnly(2025, 1, 1)];
+
+            var holidayDiscount = new HolidaysDiscount(holidays, 10);
+            var coffeCup = new Product("Coffe Cup", string.Empty, 3.25m, 1);
+            var order = new Order([new(coffeCup, 1)], Location.USA, date);
+
+            var result = holidayDiscount.IsApplicable(order);
+            Assert.False(result);
+        }
+
     }
 }
