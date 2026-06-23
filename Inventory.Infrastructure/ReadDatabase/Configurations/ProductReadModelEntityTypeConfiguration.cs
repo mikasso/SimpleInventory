@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System.Text.Json;
 
-namespace Inventory.Infrastructure.Database
+namespace Inventory.Infrastructure.ReadDatabase.Configurations
 {
     internal class ProductReadModelEntityTypeConfiguration : IEntityTypeConfiguration<ProductReadModel>
     {

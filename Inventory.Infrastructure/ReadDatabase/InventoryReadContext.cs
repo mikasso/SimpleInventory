@@ -20,6 +20,6 @@ namespace Inventory.Infrastructure.ReadDatabase
         }
 
         private static bool ReadConfigurationsFilter(Type type) =>
-            type.FullName?.Contains("ReadDatabase") ?? false;
+            type.FullName?.Contains(nameof(ReadDatabase.Configurations)) ?? false;
     }
 }
