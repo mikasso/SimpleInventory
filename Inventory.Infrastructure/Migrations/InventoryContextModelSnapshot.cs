@@ -10,7 +10,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Inventory.Infrastructure.Migrations
 {
-    [DbContext(typeof(InventoryContext))]
+    [DbContext(typeof(InventoryWriteContext))]
     partial class InventoryContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

@@ -32,7 +32,7 @@ namespace Inventory.API.Application.Orders.CreateOrder
             throw new CustomerNotFoundException(command.CustomerId);
 
             var positions = new List<OrderPosition>();
-            var readProducts = command.Positions.Select(x => _productRepository.GetByIdAsync(x.ProductId) ?? throw new ProductNotFoundException(x.ProductId)).ToList();
+            var readProducts = command.Positions.Select(async x => (await _productRepository.GetByIdAsync(x.ProductId)) ?? throw new ProductNotFoundException(x.ProductId)).ToList();
             var products = await Task.WhenAll(readProducts);
             foreach (var (product, position) in products.Zip(command.Positions))
             {

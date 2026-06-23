@@ -9,6 +9,7 @@ using Inventory.Domain.Customers.Orders;
 using Inventory.Domain.Discounts;
 using Inventory.Domain.Products;
 using Inventory.Infrastructure.Database;
+using Inventory.Infrastructure.ReadDatabase;
 using Inventory.Infrastructure.Repositories;
 using Mediator.Net;
 using Mediator.Net.MicrosoftDependencyInjection;
@@ -21,14 +22,17 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddLogging();
 
 // Add DbContext
-builder.Services.AddDbContext<InventoryContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.AddDbContext<InventoryWriteContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("WriteDb")));
+builder.Services.AddDbContext<InventoryReadContext>(
+           options => options.UseNpgsql(builder.Configuration.GetConnectionString("ReadDb"))
+               .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking));
 
 // Add repositories
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
-builder.Services.AddScoped<IUnitOfWork>((ctx) => ctx.GetRequiredService<InventoryContext>());
+builder.Services.AddScoped<IUnitOfWork>((ctx) => ctx.GetRequiredService<InventoryWriteContext>());
 
 builder.Services.AddSingleton<IDiscountService, DiscountService>();
 builder.Services.Configure<DatesDiscountConfig>(

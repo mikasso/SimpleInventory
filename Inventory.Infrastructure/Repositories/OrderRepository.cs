@@ -6,9 +6,9 @@ namespace Inventory.Infrastructure.Repositories
 {
     public class OrderRepository : IOrderRepository
     {
-        private readonly InventoryContext _context;
+        private readonly InventoryWriteContext _context;
 
-        public OrderRepository(InventoryContext context)
+        public OrderRepository(InventoryWriteContext context)
         {
             _context = context;
         }

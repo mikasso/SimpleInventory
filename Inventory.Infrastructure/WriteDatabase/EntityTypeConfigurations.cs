@@ -5,14 +5,9 @@ using Inventory.Domain.Products;
 using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Reflection.Emit;
-using System.Reflection.Metadata;
-using System.Text;
 using System.Text.Json;
 
-namespace Inventory.Infrastructure.Database
+namespace Inventory.Infrastructure.WriteDatabase
 {
     internal class ProductEntityTypeConfiguration : IEntityTypeConfiguration<Product>
     {

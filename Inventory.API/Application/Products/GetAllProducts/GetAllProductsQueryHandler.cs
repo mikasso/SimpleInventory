@@ -1,22 +1,23 @@
 ﻿using Inventory.API.DTOs;
-using Inventory.Domain.Products;
+using Inventory.Infrastructure.ReadDatabase;
 using Mediator.Net.Context;
 using Mediator.Net.Contracts;
+using Microsoft.EntityFrameworkCore;
 
 namespace Inventory.API.Application.Products.GetAllProducts
 {
     public class GetAllProductsQueryHandler : IRequestHandler<GetAllProductsQuery, ProductList>
     {
-        private readonly IProductRepository _productRepository;
+        private readonly InventoryReadContext _context;
 
-        public GetAllProductsQueryHandler(IProductRepository productRepository)
+        public GetAllProductsQueryHandler(InventoryReadContext context)
         {
-            _productRepository = productRepository;
+            _context = context;
         }
 
         public async Task<ProductList> Handle(IReceiveContext<GetAllProductsQuery> context, CancellationToken cancellationToken)
         {
-            var products = await _productRepository.GetAllAsync();
+            var products = await _context.Products.Where(x => !x.IsDeleted).ToListAsync();
             var productsDto = products.Select(ProductDtoMapper.Map).ToList();
             return new ProductList(productsDto);
         }

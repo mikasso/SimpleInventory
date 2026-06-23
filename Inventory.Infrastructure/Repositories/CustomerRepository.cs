@@ -9,8 +9,8 @@ namespace Inventory.Infrastructure.Repositories
 {
     public class CustomerRepository : ICustomerRepository
     {
-        private readonly InventoryContext _context;
-        public CustomerRepository(InventoryContext context)
+        private readonly InventoryWriteContext _context;
+        public CustomerRepository(InventoryWriteContext context)
         {
             _context = context;
         }

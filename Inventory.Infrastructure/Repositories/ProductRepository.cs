@@ -9,9 +9,9 @@ namespace Inventory.Infrastructure.Repositories
 {
     public class ProductRepository : IProductRepository
     {
-        private readonly InventoryContext _context;
+        private readonly InventoryWriteContext _context;
 
-        public ProductRepository(InventoryContext context)
+        public ProductRepository(InventoryWriteContext context)
         {
             _context = context;
         }
@@ -19,11 +19,6 @@ namespace Inventory.Infrastructure.Repositories
         public async Task AddAsync(Product product)
         {
             await _context.Products.AddAsync(product);
-        }
-
-        public Task<List<Product>> GetAllAsync()
-        {
-            return _context.Products.Where(x => !x.IsDeleted).ToListAsync();
         }
 
         public Task<Product?> GetByIdAsync(Guid id)

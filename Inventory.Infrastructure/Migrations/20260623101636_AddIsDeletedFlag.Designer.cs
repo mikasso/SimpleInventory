@@ -11,7 +11,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Inventory.Infrastructure.Migrations
 {
-    [DbContext(typeof(InventoryContext))]
+    [DbContext(typeof(InventoryWriteContext))]
     [Migration("20260623101636_AddIsDeletedFlag")]
     partial class AddIsDeletedFlag
     {
