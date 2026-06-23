@@ -31,7 +31,7 @@ Content-Type: application/json
 
 ###
 
-GET {{Inventory.API_HostAddress}}/api/orders/019eeef1-0c87-7ef9-892b-d91df4e1db1c
+GET {{Inventory.API_HostAddress}}/api/orders/019ef4ce-e90c-703e-98ff-c6ea1bf79558
 Accept: application/json
 
 ###

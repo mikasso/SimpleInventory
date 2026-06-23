@@ -1,10 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Inventory.Domain.Customers;
+using Inventory.Domain.Discounts;
 
 namespace Inventory.Infrastructure.ReadDatabase.Models
 {
-    internal class OrderReadModel
+    public class OrderReadModel
     {
+        public Guid Id { get; set; }
+        public decimal BaseValue { get; set; }
+        public decimal Value { get; set; }
+        public Discount Discount { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public Location OrderLocation { get; set; }
+        public Guid CustomerId { get; set; }
+        public ICollection<OrderPositionReadModel> Positions { get; set; } = new List<OrderPositionReadModel>();
     }
 }

@@ -54,6 +54,6 @@ namespace Inventory.Infrastructure.Database
         }
 
         private static bool WriteConfigurationsFilter(Type type) =>
-            type.FullName?.Contains(nameof(WriteDatabase.Configurations)) ?? false;
+            type.FullName?.Contains(nameof(WriteDatabase)) ?? false;
     }
 }

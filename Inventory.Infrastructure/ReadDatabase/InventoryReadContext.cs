@@ -11,6 +11,7 @@ namespace Inventory.Infrastructure.ReadDatabase
         public InventoryReadContext(DbContextOptions<InventoryReadContext> options): base(options) { }
 
         public DbSet<ProductReadModel> Products { get; set; }
+        public DbSet<OrderReadModel> Orders { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -20,6 +21,6 @@ namespace Inventory.Infrastructure.ReadDatabase
         }
 
         private static bool ReadConfigurationsFilter(Type type) =>
-            type.FullName?.Contains(nameof(ReadDatabase.Configurations)) ?? false;
+            type.FullName?.Contains(nameof(ReadDatabase)) ?? false;
     }
 }
