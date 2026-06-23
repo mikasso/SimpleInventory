@@ -4,6 +4,7 @@ namespace Inventory.Domain.Discounts
 {
     public abstract class PercentageDiscount(DiscountType discountType, decimal percentage) : Discount(discountType)
     {
+        public decimal Percentage { get; private set; } = percentage;
         private readonly PercentageValue _percentage = (PercentageValue)percentage;
 
         public override decimal Calculate(Order order) { 

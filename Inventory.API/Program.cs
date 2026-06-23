@@ -18,6 +18,7 @@ using Mediator.Net.MicrosoftDependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using System.Text.Json.Serialization;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,13 +38,9 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IUnitOfWork>((ctx) => ctx.GetRequiredService<InventoryWriteContext>());
 
 builder.Services.AddSingleton<IDiscountService, DiscountService>();
-builder.Services.Configure<DatesDiscountConfig>(
-    builder.Configuration.GetSection("DatesDiscountConfig"));
-builder.Services.AddSingleton<Discount>((_) => new VolumeBasedDiscount(5, 10));
-builder.Services.AddSingleton<Discount>((_) => new VolumeBasedDiscount(10, 20));
-builder.Services.AddSingleton<Discount>((_) => new VolumeBasedDiscount(50, 30));
-builder.Services.AddSingleton<Discount>((ctx) => new HolidaysDiscount(ctx.GetRequiredService<IOptions<DatesDiscountConfig>>().Value.HolidaysDates, 15));
-builder.Services.AddSingleton<Discount>((ctx) => new BlackFridayDiscount(ctx.GetRequiredService<IOptions<DatesDiscountConfig>>().Value.BlackFridayDate, 25));
+
+RegisterDiscounts(builder);
+
 
 // Mediator
 var mediatorBuilder = new MediatorBuilder()
@@ -86,3 +83,17 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+static void RegisterDiscounts(WebApplicationBuilder builder)
+{
+    var discountConfig = builder.Configuration.GetSection("DiscountConfig").Get<DiscountConfig>() ?? new();
+    foreach (var item in discountConfig.VolumeDiscounts)
+    {
+        builder.Services.AddSingleton<Discount>(new VolumeBasedDiscount(item.PurchasesThreshold, item.Percentage));
+    }
+    foreach (var date in discountConfig.HolidaysDates)
+    {
+        builder.Services.AddSingleton<Discount>(new HolidaysDiscount(date.ToDateTime(new TimeOnly()), discountConfig.HolidaysDiscountPercentage));
+    }
+    builder.Services.AddSingleton<Discount>(new HolidaysDiscount(discountConfig.BlackFridayDate.ToDateTime(new TimeOnly()), discountConfig.BlackFridayDiscountPercentage));
+}

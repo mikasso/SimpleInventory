@@ -2,12 +2,12 @@
 
 namespace Inventory.Domain.Discounts
 {
-    public class BlackFridayDiscount(DateOnly blackFridayDate, decimal percentage) : PercentageDiscount(DiscountType.BlackFridaySale, percentage)
+    public class BlackFridayDiscount(DateTime blackFridayDate, decimal percentage) : PercentageDiscount(DiscountType.BlackFridaySale, percentage)
     {
-        private readonly DateTime _blackFridayDateTime = blackFridayDate.ToDateTime(new TimeOnly(0));
+        public DateTime BlackFridayDate { get; private set; } = blackFridayDate;
         public override bool IsApplicable(Order order)
         {
-            return _blackFridayDateTime == order.CreatedAt.Date;
+            return BlackFridayDate.Date == order.CreatedAt.Date;
         }
     }
 }

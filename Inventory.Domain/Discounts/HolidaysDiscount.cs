@@ -1,21 +1,24 @@
 ﻿using Inventory.Domain.Customers.Orders;
+using System.Text.Json.Serialization;
 
 namespace Inventory.Domain.Discounts
 {
     public class HolidaysDiscount : Discount
     {
-        private readonly PercentageValue _percentage;
-        private readonly List<DateTime> _holidayDateTimes;
+        public DateTime HolidayDate { get; private set; }
+        public decimal Percentage { get; private set; }
 
-        public HolidaysDiscount(IEnumerable<DateOnly> holidayDates, decimal percentage) : base(DiscountType.HolidaysSale)
+        [JsonConstructor]
+        public HolidaysDiscount(DateTime holidayDate, decimal percentage) : base(DiscountType.HolidaysSale)
         {
-            _percentage = (PercentageValue) percentage;
-            _holidayDateTimes = holidayDates.Select(x => x.ToDateTime(new TimeOnly(0))).ToList();
+            Percentage = (PercentageValue) percentage;
+            HolidayDate = holidayDate;
         }
+
 
         public override bool IsApplicable(Order order)
         {
-            return _holidayDateTimes.Any(x => x == order.CreatedAt.Date);
+            return HolidayDate.Date == order.CreatedAt.Date;
         }
 
         public override decimal Calculate(Order order)
@@ -26,7 +29,7 @@ namespace Inventory.Domain.Discounts
             }
 
             var discountedProduct = order.Positions.MaxBy(x => x.Product.Price)!;
-            var discountProductPrice = discountedProduct.Product.Price * (1 - _percentage / 100);
+            var discountProductPrice = discountedProduct.Product.Price * (1 - Percentage / 100);
             return order.BaseValue - discountedProduct.Product.Price + discountProductPrice;
         }
     }

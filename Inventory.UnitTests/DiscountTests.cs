@@ -79,7 +79,7 @@ namespace Inventory.UnitTests
         public void HolidaysDiscount_ShouldBeApplicable_WhenDateIsInHolidays()
         {
             var date = DateTime.Parse("01/01/2025 07:22:16");
-            DateOnly[] holidays = [new DateOnly(2025, 1, 1)];
+            DateTime holidays = new DateTime(2025, 1, 1);
 
             var holidayDiscount = new HolidaysDiscount(holidays, 10); 
             var order = GetOrder(1, 1, date);
@@ -93,7 +93,7 @@ namespace Inventory.UnitTests
         public void HolidaysDiscount_ShouldDiscountOnlyTheMostExpensiveProduct()
         {
             var date = DateTime.Parse("01/01/2025 07:22:16");
-            DateOnly[] holidays = [new DateOnly(2025, 1, 1)];
+            DateTime holidays = new DateTime(2025, 1, 1);
 
             var holidayDiscount = new HolidaysDiscount(holidays, 100);
             var order = GetOrder();
@@ -107,7 +107,7 @@ namespace Inventory.UnitTests
         public void HolidaysDiscount_ShouldBeNotApplicable_WhenDateIsNotInHolidays()
         {
             var date = DateTime.Parse("02/01/2025 07:22:16");
-            DateOnly[] holidays = [new DateOnly(2025, 1, 1)];
+            DateTime holidays = new DateTime(2025, 1, 1);
 
             var holidayDiscount = new HolidaysDiscount(holidays, 10);
             var coffeCup = new Product("Coffe Cup", string.Empty, 3.25m, 1);
