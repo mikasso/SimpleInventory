@@ -12,20 +12,16 @@ namespace Inventory.Infrastructure.ReadDatabase.Configurations
         {
             builder.ToTable("Orders");
             builder.HasKey(x => x.Id);
-            builder.Property(x => x.BaseValue).IsRequired();
-            builder.Property(x => x.Value).IsRequired();
+            builder.Ignore(x => x.Value);
             builder.Property(x => x.Discount)
                 .HasConversion(
                     v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null),
                     v => JsonSerializer.Deserialize<Discount>(v, (JsonSerializerOptions)null))
                 .IsRequired();
-            builder.Property(x => x.CreatedAt).IsRequired();
-            builder.Property(x => x.OrderLocation).IsRequired();
 
             builder.HasMany(x => x.Positions)
                 .WithOne(x => x.Order)
-                .HasForeignKey(x => x.OrderId)
-                .IsRequired();
+                .HasForeignKey(x => x.OrderId);
         }
     }
 
@@ -35,7 +31,6 @@ namespace Inventory.Infrastructure.ReadDatabase.Configurations
         {
             builder.ToTable("OrderPositions");
             builder.HasKey(x => new { x.OrderId, x.ProductId });
-            builder.Property(x => x.Quantity).IsRequired();
 
             builder.HasOne(x => x.Product)
                 .WithMany()

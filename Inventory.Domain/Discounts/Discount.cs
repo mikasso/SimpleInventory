@@ -12,5 +12,12 @@ namespace Inventory.Domain.Discounts
         public abstract bool IsApplicable(Order order);
         public abstract decimal Calculate(Order order);
         public DiscountType DiscountType { get; } = type;
+
+        protected static decimal GuardPercentage(decimal percentage)
+        {
+            if (percentage > 100 || percentage < 0)
+                throw new InventoryDomainException("Percentage Discount cannot be greater than 100 or be negative.");
+            return percentage;
+        }
     }
 }

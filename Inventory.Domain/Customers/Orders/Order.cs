@@ -8,8 +8,10 @@ namespace Inventory.Domain.Customers.Orders
         public Guid Id { get; private set; }
         public ICollection<OrderPosition> Positions { get; private set; }
         public decimal BaseValue { get; private set; }
+        public decimal ExtraCosts { get; private set; }
+        public decimal DiscountValue { get; private set; }
+        public decimal Value { get => BaseValue + ExtraCosts - DiscountValue; }
         public Location OrderLocation { get; private set; }
-        public decimal Value { get; private set; } 
         public Discount Discount { get; private set; }
         public DateTime CreatedAt { get; private set; }
         public Order(List<OrderPosition> positions, Location orderLocation, DateTime? dateTime = null)
@@ -47,7 +49,8 @@ namespace Inventory.Domain.Customers.Orders
         public void CalculateOrderValue()
         {
             BaseValue = Positions.Sum(x => x.Quantity * x.Product.Price);
-            Value = OrderValueCalculator.Calculate(this);
+            DiscountValue = Discount.Calculate(this);
+            ExtraCosts = ExtraCostsCalculator.Calculate(this);
         }
     }
 }

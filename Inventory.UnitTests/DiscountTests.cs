@@ -23,7 +23,7 @@ namespace Inventory.UnitTests
             var order = GetOrder();
             var result = discount.Calculate(order);
 
-            Assert.Equal(5.4m, result);
+            Assert.Equal(0.6m, result);
         }
 
         [Fact]
@@ -95,12 +95,12 @@ namespace Inventory.UnitTests
             var date = DateTime.Parse("01/01/2025 07:22:16");
             DateTime holidays = new DateTime(2025, 1, 1);
 
-            var holidayDiscount = new HolidaysDiscount(holidays, 100);
+            var holidayDiscount = new HolidaysDiscount(holidays, 25);
             var order = GetOrder();
 
             var result = holidayDiscount.Calculate(order);
 
-            Assert.Equal(result, 2);
+            Assert.Equal(result, 1);
         }
 
         [Fact]

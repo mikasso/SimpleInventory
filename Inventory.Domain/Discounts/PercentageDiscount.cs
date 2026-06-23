@@ -2,13 +2,17 @@
 
 namespace Inventory.Domain.Discounts
 {
-    public abstract class PercentageDiscount(DiscountType discountType, decimal percentage) : Discount(discountType)
+    public abstract class PercentageDiscount : Discount
     {
-        public decimal Percentage { get; private set; } = percentage;
-        private readonly PercentageValue _percentage = (PercentageValue)percentage;
+        public decimal Percentage { get; private set; }
+
+        public PercentageDiscount(DiscountType discountType, decimal percentage) : base(discountType)
+        {
+            Percentage = GuardPercentage(percentage);
+        }
 
         public override decimal Calculate(Order order) { 
-            return  order.BaseValue * (1 - _percentage / 100);
+            return  order.BaseValue * Percentage / 100;
         }
     }
 }

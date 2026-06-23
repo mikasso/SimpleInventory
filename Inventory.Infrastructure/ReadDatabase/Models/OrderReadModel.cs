@@ -7,7 +7,9 @@ namespace Inventory.Infrastructure.ReadDatabase.Models
     {
         public Guid Id { get; set; }
         public decimal BaseValue { get; set; }
-        public decimal Value { get; set; }
+        public decimal ExtraCosts { get; set; }
+        public decimal DiscountValue { get; set; }
+        public decimal Value { get => BaseValue + ExtraCosts - DiscountValue; }
         public Discount Discount { get; set; }
         public DateTime CreatedAt { get; set; }
         public Location OrderLocation { get; set; }

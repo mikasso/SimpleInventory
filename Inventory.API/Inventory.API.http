@@ -24,14 +24,14 @@ Content-Type: application/json
   "customerId": "650e8400-e29b-41d4-a716-446655440002",
   "products": [
   {
-      "productId": "019ef471-6be0-750d-82ab-96b882f0fd17",
-      "quantity": 5
+      "productId": "019ef4e8-5fe3-7b62-9c15-126e93cbabe6",
+      "quantity": 10
   }]
 }
 
 ###
 
-GET {{Inventory.API_HostAddress}}/api/orders/019ef4ce-e90c-703e-98ff-c6ea1bf79558
+GET {{Inventory.API_HostAddress}}/api/orders/019ef4fc-78c2-77fa-b184-cd36b7bbb92a
 Accept: application/json
 
 ###

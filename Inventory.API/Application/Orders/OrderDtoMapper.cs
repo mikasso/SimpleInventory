@@ -13,6 +13,8 @@ namespace Inventory.API.Application.Orders
                 Id = order.Id,
                 BaseValue = order.BaseValue,
                 Value = order.Value,
+                ExtraCosts = order.ExtraCosts,
+                DiscountValue = order.DiscountValue,
                 CreatedAt = order.CreatedAt,
                 DiscountType = order.Discount.DiscountType,
                 Positions = order.Positions.Select(p => new OrderPositionDto
@@ -30,6 +32,8 @@ namespace Inventory.API.Application.Orders
                 Id = order.Id,
                 BaseValue = order.BaseValue,
                 Value = order.Value,
+                ExtraCosts = order.ExtraCosts,
+                DiscountValue = order.DiscountValue,
                 CreatedAt = order.CreatedAt,
                 DiscountType = order.Discount.DiscountType,
                 Positions = order.Positions.Select(p => new OrderPositionDto

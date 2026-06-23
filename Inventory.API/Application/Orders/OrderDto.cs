@@ -8,6 +8,8 @@ namespace Inventory.API.Application.Orders
     {
         public Guid Id { get; set; }
         public decimal BaseValue { get; set; }
+        public decimal DiscountValue { get; set; }
+        public decimal ExtraCosts { get; set; }
         public decimal Value { get; set; }
         public DiscountType DiscountType { get; set; }
         public DateTime CreatedAt { get; set; }
