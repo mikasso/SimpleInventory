@@ -28,14 +28,12 @@ namespace Inventory.API.Application.Orders.CreateOrder
         public async Task<OrderDto> Handle(IReceiveContext<CreateOrderCommand> context, CancellationToken cancellationToken)
         {
             var command = context.Message;
-            var customer = await _customerRepository.GetByIdAsync(command.CustomerId) ??
-            throw new CustomerNotFoundException(command.CustomerId);
+            var customer = await _customerRepository.GetByIdAsync(command.CustomerId) ?? throw new CustomerNotFoundException(command.CustomerId);
 
             var positions = new List<OrderPosition>();
-            var readProducts = command.Positions.Select(async x => (await _productRepository.GetByIdAsync(x.ProductId)) ?? throw new ProductNotFoundException(x.ProductId)).ToList();
-            var products = await Task.WhenAll(readProducts);
-            foreach (var (product, position) in products.Zip(command.Positions))
+            foreach (var position in command.Positions)
             {
+                var product = await _productRepository.GetByIdAsync(position.ProductId) ?? throw new ProductNotFoundException(position.ProductId);
                 positions.Add(new OrderPosition(product!, position.Quantity));
             }
 

@@ -22,4 +22,8 @@
 	  <Folder Include="Application\Products\DeleteProduct\" />
 	</ItemGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="Inventory.IntegrationTests" />
+	</ItemGroup>
+
 </Project>

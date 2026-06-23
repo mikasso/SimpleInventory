@@ -43,14 +43,14 @@ namespace Inventory.UnitTests
         }
 
         [Fact]
-        public void NoneDiscount_ShouldReturnBaseValue()
+        public void NoneDiscount_ShouldReturn_0()
         {
             var discount = new NoneDiscount();
 
             var order = GetOrder();
             var result = discount.Calculate(order);
 
-            Assert.Equal(order.BaseValue, result);
+            Assert.Equal(0, result);
         }
 
         [Fact]

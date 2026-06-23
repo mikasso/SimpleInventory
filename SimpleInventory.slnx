@@ -1,9 +1,11 @@
 <Solution>
   <Folder Name="/SolutionItems/">
     <File Path="docker-compose.yml" />
+    <File Path="Dockerfile" />
     <File Path="Seed.sql" />
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="Inventory.IntegrationTests/Inventory.IntegrationTests.csproj" />
     <Project Path="Inventory.UnitTests/Inventory.UnitTests.csproj" />
   </Folder>
   <Project Path="Inventory.API/Inventory.API.csproj" />
