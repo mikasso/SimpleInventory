@@ -57,7 +57,9 @@ namespace Inventory.API.Controllers
             Guid id,
             ChangeProductPriceRequest request)
         {
-            throw new NotImplementedException();
+            var command = new ChangeProductPriceCommand(id, request.newPrice);
+            await _mediator.SendAsync(command);
+            return NoContent();
         }
 
         [HttpPatch("{id}")]

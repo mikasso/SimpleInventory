@@ -2,7 +2,5 @@
 
 namespace Inventory.API.Application.Products.ChangeProductPrice
 {
-    public class ChangeProductPriceCommand : ICommand
-    {
-    }
+    public record ChangeProductPriceCommand(Guid Id, decimal NewPrice) : ICommand;
 }
